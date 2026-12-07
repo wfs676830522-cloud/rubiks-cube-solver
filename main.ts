@@ -843,7 +843,9 @@ export function main(): void {
   buildPhase1ExtraTables();
   const solver = new TwoPhaseSolver();
   for (const id of IDS) {
-    const facelets = fs.readFileSync(path.join("/input", id, "cube.txt"), "utf8").trim();
+    const facelets = fs
+      .readFileSync(path.join(process.env.MAKEFUN_INPUT_DIR ?? "/input", id, "cube.txt"), "utf8")
+      .trim();
     let res = solver.solveFacelets(facelets, { nodeBudget: 2500000, maxD1: 13, seedTotal: 22 });
     if (!res.moves) {
       // Extremely unlikely safety net: one retry with a much larger budget.
@@ -853,7 +855,7 @@ export function main(): void {
       });
     }
     if (!res.moves) throw new Error("no solution found for " + id);
-    const outDir = path.join("/output", id);
+    const outDir = path.join(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", id);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, "solution.txt"), movesToString(res.moves), "utf8");
   }
